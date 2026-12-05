@@ -1,0 +1,915 @@
+{
+  "manifest_version": 1,
+  "type": "ai",
+  "name": "Cohere",
+  "description": {
+    "en": "Run the Gladys assistant on Cohere: Command A+ and other Command models, free trial key.",
+    "fr": "L’assistant Gladys sur Cohere : Command A+ et les autres modèles Command, clé d’essai gratuite.",
+    "de": "Der Gladys-Assistent auf Cohere: Command A+ und weitere Command-Modelle, kostenloser Testschlüssel.",
+    "es": "El asistente de Gladys en Cohere: Command A+ y otros modelos Command, clave de prueba gratuita."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-cohere:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["assistants"],
+  "keywords": [
+    "command",
+    "command-a",
+    "llm",
+    "chatbot",
+    "translation",
+    "traduction",
+    "multilingual",
+    "ia",
+    "ki",
+    "canada"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-cohere/main/cover.jpg",
+  "transports": ["cloud"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
+      "description": {
+        "en": "Cohere is a Canadian AI company whose Command models are built for tool use and 48 languages. Sign up on dashboard.cohere.com: a free trial key is created at once. Paste it below, then select this integration in Settings, Artificial Intelligence. Cohere then sees every chat message, the history, the state of the devices the assistant reads and the chat images.",
+        "fr": "Cohere est une société canadienne d’IA dont les modèles Command sont faits pour appeler des outils, en 48 langues. Inscrivez-vous sur dashboard.cohere.com : une clé d’essai gratuite est créée aussitôt. Collez-la ci-dessous, puis choisissez cette intégration dans Paramètres, Intelligence artificielle. Cohere voit alors chaque message du chat, l’historique, l’état des appareils que l’assistant consulte et les images du chat.",
+        "de": "Cohere ist ein kanadisches KI-Unternehmen, dessen Command-Modelle für Werkzeugaufrufe in 48 Sprachen gebaut sind. Registriere dich auf dashboard.cohere.com: Ein kostenloser Testschlüssel wird sofort erstellt. Füge ihn unten ein und wähle diese Integration dann unter Einstellungen, Künstliche Intelligenz. Cohere sieht dann jede Chat-Nachricht, den Verlauf, den Zustand der Geräte, die der Assistent liest, und die Bilder des Chats.",
+        "es": "Cohere es una empresa canadiense de IA cuyos modelos Command están hechos para usar herramientas en 48 idiomas. Regístrese en dashboard.cohere.com: se crea al momento una clave de prueba gratuita. Péguela abajo y luego elija esta integración en Ajustes, Inteligencia artificial. Cohere verá entonces cada mensaje del chat, el historial, el estado de los dispositivos que consulta el asistente y las imágenes del chat."
+      },
+      "links": [
+        {
+          "url": "https://dashboard.cohere.com/api-keys",
+          "label": {
+            "en": "Cohere API keys",
+            "fr": "Clés d’API Cohere",
+            "de": "Cohere-API-Schlüssel",
+            "es": "Claves de API de Cohere"
+          }
+        },
+        {
+          "url": "https://docs.cohere.com/v2/docs/models",
+          "label": {
+            "en": "The Command models",
+            "fr": "Les modèles Command",
+            "de": "Die Command-Modelle",
+            "es": "Los modelos Command"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-cohere/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "plan_info",
+      "type": "section",
+      "label": {
+        "en": "Trial key and limits",
+        "fr": "Clé d’essai et limites",
+        "de": "Testschlüssel und Limits",
+        "es": "Clave de prueba y límites"
+      },
+      "description": {
+        "en": "A trial key is free but limited to 1,000 calls a month and 20 a minute per model, and Cohere reserves it for non-commercial use. One chat message takes several calls (router, then each round of tool calls): enough for a few dozen messages a day. A production key (pay as you go, card needed) removes the monthly limit. Prompts are kept 30 days by Cohere; turn off training on your data in Settings, Data Controls of the dashboard.",
+        "fr": "Une clé d’essai est gratuite mais limitée à 1 000 appels par mois et 20 par minute et par modèle, et Cohere la réserve à un usage non commercial. Un message du chat prend plusieurs appels (routeur, puis chaque tour d’appels d’outils) : de quoi envoyer quelques dizaines de messages par jour. Une clé de production (paiement à l’usage, carte demandée) lève la limite mensuelle. Cohere garde les requêtes 30 jours ; désactivez l’entraînement sur vos données dans Settings, Data Controls du tableau de bord.",
+        "de": "Ein Testschlüssel ist kostenlos, aber auf 1.000 Aufrufe pro Monat und 20 pro Minute und Modell begrenzt, und Cohere behält ihn der nicht kommerziellen Nutzung vor. Eine Chat-Nachricht braucht mehrere Aufrufe (Router, dann jede Runde von Werkzeugaufrufen): genug für einige Dutzend Nachrichten am Tag. Ein Produktionsschlüssel (Abrechnung nach Nutzung, Karte nötig) hebt das Monatslimit auf. Cohere speichert die Anfragen 30 Tage; schalte das Training mit deinen Daten unter Settings, Data Controls im Dashboard ab.",
+        "es": "Una clave de prueba es gratuita pero está limitada a 1000 llamadas al mes y 20 por minuto y modelo, y Cohere la reserva a un uso no comercial. Un mensaje del chat usa varias llamadas (enrutador y luego cada ronda de llamadas a herramientas): suficiente para unas decenas de mensajes al día. Una clave de producción (pago por uso, tarjeta necesaria) quita el límite mensual. Cohere guarda las solicitudes 30 días; desactive el entrenamiento con sus datos en Settings, Data Controls del panel."
+      }
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "Cohere API key",
+        "fr": "Clé d’API Cohere",
+        "de": "Cohere-API-Schlüssel",
+        "es": "Clave de API de Cohere"
+      },
+      "description": {
+        "en": "From dashboard.cohere.com/api-keys. It stays in Gladys and is never shown again nor logged.",
+        "fr": "Prise sur dashboard.cohere.com/api-keys. Elle reste dans Gladys, n’est plus jamais affichée ni journalisée.",
+        "de": "Von dashboard.cohere.com/api-keys. Er bleibt in Gladys und wird nie wieder angezeigt oder protokolliert.",
+        "es": "Tomada de dashboard.cohere.com/api-keys. Se queda en Gladys y nunca se vuelve a mostrar ni se registra."
+      },
+      "required": true
+    },
+    {
+      "key": "key_type",
+      "type": "select",
+      "label": {
+        "en": "Kind of key",
+        "fr": "Type de clé",
+        "de": "Art des Schlüssels",
+        "es": "Tipo de clave"
+      },
+      "description": {
+        "en": "A trial key shows its 1,000 calls of the month on the widget and warns a scene before they run out.",
+        "fr": "Une clé d’essai affiche ses 1 000 appels du mois sur le widget et prévient une scène avant leur épuisement.",
+        "de": "Ein Testschlüssel zeigt seine 1.000 Aufrufe des Monats im Widget und warnt eine Szene, bevor sie aufgebraucht sind.",
+        "es": "Una clave de prueba muestra sus 1000 llamadas del mes en el widget y avisa a una escena antes de que se agoten."
+      },
+      "required": true,
+      "default": "trial",
+      "options": [
+        {
+          "value": "trial",
+          "label": {
+            "en": "Trial (free, 1,000 calls a month)",
+            "fr": "Essai (gratuite, 1 000 appels par mois)",
+            "de": "Test (kostenlos, 1.000 Aufrufe pro Monat)",
+            "es": "Prueba (gratuita, 1000 llamadas al mes)"
+          }
+        },
+        {
+          "value": "production",
+          "label": {
+            "en": "Production (paid)",
+            "fr": "Production (payante)",
+            "de": "Produktion (kostenpflichtig)",
+            "es": "Producción (de pago)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "model",
+      "type": "select",
+      "label": {
+        "en": "Chat model",
+        "fr": "Modèle du chat",
+        "de": "Chat-Modell",
+        "es": "Modelo del chat"
+      },
+      "description": {
+        "en": "Answers the chat, creates the scenes and writes the weekly digest. Command A+ is the newest and reads the images of the chat; Command A Reasoning thinks longer; Command R is cheaper.",
+        "fr": "Répond au chat, crée les scènes et rédige le résumé hebdomadaire. Command A+ est le plus récent et lit les images du chat ; Command A Reasoning réfléchit plus longtemps ; Command R coûte moins cher.",
+        "de": "Beantwortet den Chat, erstellt die Szenen und schreibt den Wochenrückblick. Command A+ ist das neueste und liest die Bilder des Chats; Command A Reasoning denkt länger nach; Command R ist günstiger.",
+        "es": "Responde al chat, crea las escenas y redacta el resumen semanal. Command A+ es el más reciente y lee las imágenes del chat; Command A Reasoning razona más; Command R es más barato."
+      },
+      "required": true,
+      "default": "command-a-plus-05-2026",
+      "options": [
+        {
+          "value": "command-a-plus-05-2026",
+          "label": {
+            "en": "Command A+ (recommended, reads images)",
+            "fr": "Command A+ (recommandé, lit les images)",
+            "de": "Command A+ (empfohlen, liest Bilder)",
+            "es": "Command A+ (recomendado, lee imágenes)"
+          }
+        },
+        {
+          "value": "command-a-03-2025",
+          "label": {
+            "en": "Command A",
+            "fr": "Command A",
+            "de": "Command A",
+            "es": "Command A"
+          }
+        },
+        {
+          "value": "command-a-reasoning-08-2025",
+          "label": {
+            "en": "Command A Reasoning",
+            "fr": "Command A Reasoning",
+            "de": "Command A Reasoning",
+            "es": "Command A Reasoning"
+          }
+        },
+        {
+          "value": "command-r-08-2024",
+          "label": {
+            "en": "Command R",
+            "fr": "Command R",
+            "de": "Command R",
+            "es": "Command R"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other model (id below)",
+            "fr": "Autre modèle (identifiant ci-dessous)",
+            "de": "Anderes Modell (ID unten)",
+            "es": "Otro modelo (identificador abajo)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fast_model",
+      "type": "select",
+      "label": {
+        "en": "Router model",
+        "fr": "Modèle du routeur",
+        "de": "Router-Modell",
+        "es": "Modelo del enrutador"
+      },
+      "description": {
+        "en": "Sorts every chat message before the answer, and must reply within 20 seconds: Command R7B is the smallest and fastest.",
+        "fr": "Trie chaque message du chat avant la réponse, et doit répondre en moins de 20 secondes : Command R7B est le plus petit et le plus rapide.",
+        "de": "Sortiert jede Chat-Nachricht vor der Antwort und muss innerhalb von 20 Sekunden antworten: Command R7B ist das kleinste und schnellste.",
+        "es": "Clasifica cada mensaje del chat antes de la respuesta y debe responder en menos de 20 segundos: Command R7B es el más pequeño y rápido."
+      },
+      "required": true,
+      "default": "command-r7b-12-2024",
+      "options": [
+        {
+          "value": "command-r7b-12-2024",
+          "label": {
+            "en": "Command R7B (recommended)",
+            "fr": "Command R7B (recommandé)",
+            "de": "Command R7B (empfohlen)",
+            "es": "Command R7B (recomendado)"
+          }
+        },
+        {
+          "value": "command-r-08-2024",
+          "label": {
+            "en": "Command R",
+            "fr": "Command R",
+            "de": "Command R",
+            "es": "Command R"
+          }
+        },
+        {
+          "value": "command-a-03-2025",
+          "label": {
+            "en": "Command A",
+            "fr": "Command A",
+            "de": "Command A",
+            "es": "Command A"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other model (id below)",
+            "fr": "Autre modèle (identifiant ci-dessous)",
+            "de": "Anderes Modell (ID unten)",
+            "es": "Otro modelo (identificador abajo)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "custom_model",
+      "type": "string",
+      "label": {
+        "en": "Other model id",
+        "fr": "Identifiant de l’autre modèle",
+        "de": "ID des anderen Modells",
+        "es": "Identificador del otro modelo"
+      },
+      "description": {
+        "en": "Only for “Other model”: the exact id from docs.cohere.com/v2/docs/models, such as a newer model. It must support tool use (not Command A Vision).",
+        "fr": "Seulement pour « Autre modèle » : l’identifiant exact pris sur docs.cohere.com/v2/docs/models, par exemple un modèle plus récent. Il doit savoir appeler des outils (pas Command A Vision).",
+        "de": "Nur für „Anderes Modell“: die genaue ID von docs.cohere.com/v2/docs/models, etwa ein neueres Modell. Es muss Werkzeuge unterstützen (nicht Command A Vision).",
+        "es": "Solo para «Otro modelo»: el identificador exacto de docs.cohere.com/v2/docs/models, por ejemplo un modelo más reciente. Debe admitir herramientas (no Command A Vision)."
+      },
+      "placeholder": {
+        "en": "command-a-plus-05-2026",
+        "fr": "command-a-plus-05-2026",
+        "de": "command-a-plus-05-2026",
+        "es": "command-a-plus-05-2026"
+      },
+      "required": false
+    },
+    {
+      "key": "reasoning",
+      "type": "select",
+      "label": {
+        "en": "Reasoning of the chat model",
+        "fr": "Réflexion du modèle du chat",
+        "de": "Nachdenken des Chat-Modells",
+        "es": "Razonamiento del modelo del chat"
+      },
+      "description": {
+        "en": "Only Command A+ and Command A Reasoning think before answering. Thinking gives better scenes but slower answers that use more tokens; Off suits voice.",
+        "fr": "Seuls Command A+ et Command A Reasoning réfléchissent avant de répondre. La réflexion donne de meilleures scènes mais des réponses plus lentes qui consomment plus de jetons ; Désactivée convient à la voix.",
+        "de": "Nur Command A+ und Command A Reasoning denken vor der Antwort nach. Nachdenken ergibt bessere Szenen, aber langsamere Antworten mit mehr Tokens; Aus passt zur Sprachsteuerung.",
+        "es": "Solo Command A+ y Command A Reasoning razonan antes de responder. El razonamiento da mejores escenas pero respuestas más lentas que consumen más tokens; Desactivado conviene a la voz."
+      },
+      "required": true,
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": {
+            "en": "Off (recommended)",
+            "fr": "Désactivée (recommandé)",
+            "de": "Aus (empfohlen)",
+            "es": "Desactivado (recomendado)"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "en": "Short (1,000 tokens)",
+            "fr": "Courte (1 000 jetons)",
+            "de": "Kurz (1.000 Tokens)",
+            "es": "Corto (1000 tokens)"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "en": "Medium (4,000 tokens)",
+            "fr": "Moyenne (4 000 jetons)",
+            "de": "Mittel (4.000 Tokens)",
+            "es": "Medio (4000 tokens)"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "en": "Unlimited",
+            "fr": "Illimitée",
+            "de": "Unbegrenzt",
+            "es": "Ilimitado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "max_tokens",
+      "type": "number",
+      "label": {
+        "en": "Maximum answer length (tokens)",
+        "fr": "Longueur maximale d’une réponse (jetons)",
+        "de": "Maximale Antwortlänge (Tokens)",
+        "es": "Longitud máxima de una respuesta (tokens)"
+      },
+      "description": {
+        "en": "Without the thinking, which gets its own room. Raise it if the logs say an answer hit max_tokens. Command R and R7B stop at 4,000, Command A at 8,000.",
+        "fr": "Sans la réflexion, qui a sa propre place. Augmentez-la si les journaux indiquent qu’une réponse a atteint max_tokens. Command R et R7B s’arrêtent à 4 000, Command A à 8 000.",
+        "de": "Ohne das Nachdenken, das eigenen Platz bekommt. Erhöhe sie, wenn die Protokolle melden, dass eine Antwort max_tokens erreicht hat. Command R und R7B enden bei 4.000, Command A bei 8.000.",
+        "es": "Sin el razonamiento, que tiene su propio espacio. Auméntela si los registros indican que una respuesta alcanzó max_tokens. Command R y R7B se detienen en 4000, Command A en 8000."
+      },
+      "required": false,
+      "default": 4096,
+      "min": 1024,
+      "max": 32000
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Asks each chosen model for a one-word answer and shows its time (each test is a call of the month with a trial key).",
+        "fr": "Demande une réponse d’un mot à chaque modèle choisi et affiche son temps (chaque test compte comme un appel du mois avec une clé d’essai).",
+        "de": "Bittet jedes gewählte Modell um eine Antwort aus einem Wort und zeigt seine Zeit (jeder Test zählt mit einem Testschlüssel als Aufruf des Monats).",
+        "es": "Pide una respuesta de una palabra a cada modelo elegido y muestra su tiempo (cada prueba cuenta como una llamada del mes con una clave de prueba)."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "usage",
+      "icon": "cpu",
+      "label": {
+        "en": "Cohere usage",
+        "fr": "Conso Cohere",
+        "de": "Cohere-Verbrauch",
+        "es": "Consumo Cohere"
+      },
+      "description": {
+        "en": "Calls of the month (out of 1,000 with a trial key), requests and tokens per day, last error.",
+        "fr": "Appels du mois (sur 1 000 avec une clé d’essai), requêtes et jetons par jour, dernière erreur.",
+        "de": "Aufrufe des Monats (von 1.000 mit Testschlüssel), Anfragen und Tokens pro Tag, letzter Fehler.",
+        "es": "Llamadas del mes (de 1000 con clave de prueba), solicitudes y tokens por día, último error."
+      }
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "error",
+      "label": {
+        "en": "Cohere: the assistant fails",
+        "fr": "Cohere : l’assistant est en erreur",
+        "de": "Cohere: Der Assistent hat einen Fehler",
+        "es": "Cohere: el asistente falla"
+      },
+      "description": {
+        "en": "Cohere stopped answering: key refused, billing, calls of the month spent, rate limit, model unavailable, API unreachable. Once per failure, not for every message.",
+        "fr": "Cohere ne répond plus : clé refusée, facturation, appels du mois épuisés, limite par minute, modèle indisponible, API injoignable. Une fois par panne, pas à chaque message.",
+        "de": "Cohere antwortet nicht mehr: Schlüssel abgelehnt, Abrechnung, Monatsaufrufe verbraucht, Minutenlimit, Modell nicht verfügbar, API nicht erreichbar. Einmal pro Ausfall, nicht bei jeder Nachricht.",
+        "es": "Cohere dejó de responder: clave rechazada, facturación, llamadas del mes agotadas, límite por minuto, modelo no disponible, API inaccesible. Una vez por fallo, no en cada mensaje."
+      },
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Only for",
+            "fr": "Seulement pour",
+            "de": "Nur bei",
+            "es": "Solo para"
+          },
+          "description": {
+            "en": "Leave empty for any failure.",
+            "fr": "Laissez vide pour toute panne.",
+            "de": "Leer lassen für jeden Ausfall.",
+            "es": "Déjelo vacío para cualquier fallo."
+          },
+          "options": [
+            {
+              "value": "auth",
+              "label": {
+                "en": "Key refused",
+                "fr": "Clé refusée",
+                "de": "Schlüssel abgelehnt",
+                "es": "Clave rechazada"
+              }
+            },
+            {
+              "value": "billing",
+              "label": {
+                "en": "Billing",
+                "fr": "Facturation",
+                "de": "Abrechnung",
+                "es": "Facturación"
+              }
+            },
+            {
+              "value": "quota",
+              "label": {
+                "en": "Calls of the month spent",
+                "fr": "Appels du mois épuisés",
+                "de": "Monatsaufrufe verbraucht",
+                "es": "Llamadas del mes agotadas"
+              }
+            },
+            {
+              "value": "rate_limit",
+              "label": {
+                "en": "Rate limit",
+                "fr": "Limite par minute",
+                "de": "Minutenlimit",
+                "es": "Límite por minuto"
+              }
+            },
+            {
+              "value": "model",
+              "label": {
+                "en": "Model unavailable",
+                "fr": "Modèle indisponible",
+                "de": "Modell nicht verfügbar",
+                "es": "Modelo no disponible"
+              }
+            },
+            {
+              "value": "unreachable",
+              "label": {
+                "en": "API unreachable",
+                "fr": "API injoignable",
+                "de": "API nicht erreichbar",
+                "es": "API inaccesible"
+              }
+            },
+            {
+              "value": "timeout",
+              "label": {
+                "en": "Too slow",
+                "fr": "Trop lent",
+                "de": "Zu langsam",
+                "es": "Demasiado lento"
+              }
+            },
+            {
+              "value": "server",
+              "label": {
+                "en": "Cohere error",
+                "fr": "Erreur de Cohere",
+                "de": "Cohere-Fehler",
+                "es": "Error de Cohere"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Kind of failure",
+            "fr": "Type de panne",
+            "de": "Art des Ausfalls",
+            "es": "Tipo de fallo"
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Error message",
+            "fr": "Message d’erreur",
+            "de": "Fehlermeldung",
+            "es": "Mensaje de error"
+          }
+        },
+        {
+          "key": "use",
+          "type": "string",
+          "label": {
+            "en": "Request (chat, router, digest, translate)",
+            "fr": "Requête (chat, router, digest, translate)",
+            "de": "Anfrage (chat, router, digest, translate)",
+            "es": "Solicitud (chat, router, digest, translate)"
+          }
+        },
+        {
+          "key": "model",
+          "type": "string",
+          "label": {
+            "en": "Model",
+            "fr": "Modèle",
+            "de": "Modell",
+            "es": "Modelo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "recovered",
+      "label": {
+        "en": "Cohere: the assistant answers again",
+        "fr": "Cohere : l’assistant répond de nouveau",
+        "de": "Cohere: Der Assistent antwortet wieder",
+        "es": "Cohere: el asistente vuelve a responder"
+      },
+      "description": {
+        "en": "The first answer after a failure.",
+        "fr": "La première réponse après une panne.",
+        "de": "Die erste Antwort nach einem Ausfall.",
+        "es": "La primera respuesta tras un fallo."
+      },
+      "variables": [
+        {
+          "key": "down_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes of failure",
+            "fr": "Minutes de panne",
+            "de": "Minuten des Ausfalls",
+            "es": "Minutos de fallo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "quota_low",
+      "label": {
+        "en": "Cohere: trial calls running low",
+        "fr": "Cohere : appels d’essai bientôt épuisés",
+        "de": "Cohere: Testaufrufe gehen zur Neige",
+        "es": "Cohere: llamadas de prueba casi agotadas"
+      },
+      "description": {
+        "en": "A trial key used 90 % of its 1,000 calls of the month (count of Gladys). Once a month, before the assistant stops answering.",
+        "fr": "Une clé d’essai a utilisé 90 % de ses 1 000 appels du mois (décompte de Gladys). Une fois par mois, avant que l’assistant ne réponde plus.",
+        "de": "Ein Testschlüssel hat 90 % seiner 1.000 Aufrufe des Monats verbraucht (Zählung von Gladys). Einmal im Monat, bevor der Assistent nicht mehr antwortet.",
+        "es": "Una clave de prueba usó el 90 % de sus 1000 llamadas del mes (recuento de Gladys). Una vez al mes, antes de que el asistente deje de responder."
+      },
+      "variables": [
+        {
+          "key": "used",
+          "type": "number",
+          "label": {
+            "en": "Calls used",
+            "fr": "Appels utilisés",
+            "de": "Verbrauchte Aufrufe",
+            "es": "Llamadas usadas"
+          }
+        },
+        {
+          "key": "left",
+          "type": "number",
+          "label": {
+            "en": "Calls left",
+            "fr": "Appels restants",
+            "de": "Verbleibende Aufrufe",
+            "es": "Llamadas restantes"
+          }
+        },
+        {
+          "key": "limit",
+          "type": "number",
+          "label": {
+            "en": "Calls a month",
+            "fr": "Appels par mois",
+            "de": "Aufrufe pro Monat",
+            "es": "Llamadas al mes"
+          }
+        },
+        {
+          "key": "percent",
+          "type": "number",
+          "label": {
+            "en": "Percent used",
+            "fr": "Pourcentage utilisé",
+            "de": "Verbrauchter Anteil",
+            "es": "Porcentaje usado"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "translate",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Cohere: translate a text",
+        "fr": "Cohere : traduire un texte",
+        "de": "Cohere: einen Text übersetzen",
+        "es": "Cohere: traducir un texto"
+      },
+      "description": {
+        "en": "Command A Translate, Cohere’s translation model, turns a text into one of 23 languages: a notification for a guest, a message from a foreign service. Use the translation in a message or a spoken notification.",
+        "fr": "Command A Translate, le modèle de traduction de Cohere, traduit un texte dans l’une de 23 langues : une notification pour un invité, un message d’un service étranger. Utilisez la traduction dans un message ou une annonce vocale.",
+        "de": "Command A Translate, das Übersetzungsmodell von Cohere, übersetzt einen Text in eine von 23 Sprachen: eine Benachrichtigung für einen Gast, eine Nachricht eines ausländischen Dienstes. Nutze die Übersetzung in einer Nachricht oder einer Sprachansage.",
+        "es": "Command A Translate, el modelo de traducción de Cohere, traduce un texto a uno de 23 idiomas: una notificación para un invitado, un mensaje de un servicio extranjero. Use la traducción en un mensaje o un aviso de voz."
+      },
+      "fields": [
+        {
+          "key": "text",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Text",
+            "fr": "Texte",
+            "de": "Text",
+            "es": "Texto"
+          },
+          "description": {
+            "en": "Scene variables are allowed. 20,000 characters at most.",
+            "fr": "Les variables de scène sont acceptées. 20 000 caractères au plus.",
+            "de": "Szenenvariablen sind erlaubt. Höchstens 20.000 Zeichen.",
+            "es": "Se admiten variables de escena. 20 000 caracteres como máximo."
+          },
+          "placeholder": {
+            "en": "The washing machine has finished.",
+            "fr": "La machine à laver a terminé.",
+            "de": "Die Waschmaschine ist fertig.",
+            "es": "La lavadora ha terminado."
+          }
+        },
+        {
+          "key": "language",
+          "type": "select",
+          "required": true,
+          "default": "en",
+          "label": {
+            "en": "Into",
+            "fr": "Vers",
+            "de": "Nach",
+            "es": "A"
+          },
+          "options": [
+            {
+              "value": "en",
+              "label": {
+                "en": "English",
+                "fr": "Anglais",
+                "de": "Englisch",
+                "es": "Inglés"
+              }
+            },
+            {
+              "value": "fr",
+              "label": {
+                "en": "French",
+                "fr": "Français",
+                "de": "Französisch",
+                "es": "Francés"
+              }
+            },
+            {
+              "value": "de",
+              "label": {
+                "en": "German",
+                "fr": "Allemand",
+                "de": "Deutsch",
+                "es": "Alemán"
+              }
+            },
+            {
+              "value": "es",
+              "label": {
+                "en": "Spanish",
+                "fr": "Espagnol",
+                "de": "Spanisch",
+                "es": "Español"
+              }
+            },
+            {
+              "value": "it",
+              "label": {
+                "en": "Italian",
+                "fr": "Italien",
+                "de": "Italienisch",
+                "es": "Italiano"
+              }
+            },
+            {
+              "value": "pt",
+              "label": {
+                "en": "Portuguese",
+                "fr": "Portugais",
+                "de": "Portugiesisch",
+                "es": "Portugués"
+              }
+            },
+            {
+              "value": "nl",
+              "label": {
+                "en": "Dutch",
+                "fr": "Néerlandais",
+                "de": "Niederländisch",
+                "es": "Neerlandés"
+              }
+            },
+            {
+              "value": "pl",
+              "label": {
+                "en": "Polish",
+                "fr": "Polonais",
+                "de": "Polnisch",
+                "es": "Polaco"
+              }
+            },
+            {
+              "value": "cs",
+              "label": {
+                "en": "Czech",
+                "fr": "Tchèque",
+                "de": "Tschechisch",
+                "es": "Checo"
+              }
+            },
+            {
+              "value": "ro",
+              "label": {
+                "en": "Romanian",
+                "fr": "Roumain",
+                "de": "Rumänisch",
+                "es": "Rumano"
+              }
+            },
+            {
+              "value": "el",
+              "label": {
+                "en": "Greek",
+                "fr": "Grec",
+                "de": "Griechisch",
+                "es": "Griego"
+              }
+            },
+            {
+              "value": "uk",
+              "label": {
+                "en": "Ukrainian",
+                "fr": "Ukrainien",
+                "de": "Ukrainisch",
+                "es": "Ucraniano"
+              }
+            },
+            {
+              "value": "ru",
+              "label": {
+                "en": "Russian",
+                "fr": "Russe",
+                "de": "Russisch",
+                "es": "Ruso"
+              }
+            },
+            {
+              "value": "tr",
+              "label": {
+                "en": "Turkish",
+                "fr": "Turc",
+                "de": "Türkisch",
+                "es": "Turco"
+              }
+            },
+            {
+              "value": "ar",
+              "label": {
+                "en": "Arabic",
+                "fr": "Arabe",
+                "de": "Arabisch",
+                "es": "Árabe"
+              }
+            },
+            {
+              "value": "he",
+              "label": {
+                "en": "Hebrew",
+                "fr": "Hébreu",
+                "de": "Hebräisch",
+                "es": "Hebreo"
+              }
+            },
+            {
+              "value": "fa",
+              "label": {
+                "en": "Persian",
+                "fr": "Persan",
+                "de": "Persisch",
+                "es": "Persa"
+              }
+            },
+            {
+              "value": "hi",
+              "label": {
+                "en": "Hindi",
+                "fr": "Hindi",
+                "de": "Hindi",
+                "es": "Hindi"
+              }
+            },
+            {
+              "value": "zh",
+              "label": {
+                "en": "Chinese",
+                "fr": "Chinois",
+                "de": "Chinesisch",
+                "es": "Chino"
+              }
+            },
+            {
+              "value": "ja",
+              "label": {
+                "en": "Japanese",
+                "fr": "Japonais",
+                "de": "Japanisch",
+                "es": "Japonés"
+              }
+            },
+            {
+              "value": "ko",
+              "label": {
+                "en": "Korean",
+                "fr": "Coréen",
+                "de": "Koreanisch",
+                "es": "Coreano"
+              }
+            },
+            {
+              "value": "vi",
+              "label": {
+                "en": "Vietnamese",
+                "fr": "Vietnamien",
+                "de": "Vietnamesisch",
+                "es": "Vietnamita"
+              }
+            },
+            {
+              "value": "id",
+              "label": {
+                "en": "Indonesian",
+                "fr": "Indonésien",
+                "de": "Indonesisch",
+                "es": "Indonesio"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "translation",
+          "type": "string",
+          "label": {
+            "en": "Translation",
+            "fr": "Traduction",
+            "de": "Übersetzung",
+            "es": "Traducción"
+          }
+        }
+      ]
+    }
+  ]
+}
